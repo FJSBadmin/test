@@ -6,7 +6,7 @@
 <!-- テスト公開中のため検索エンジンにインデックスさせない。本番公開時にこの1行を削除する -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-src https://docs.google.com https://*.google.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-src 'self' https://docs.google.com https://*.google.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>資料ダウンロード｜入力フォーム｜摩擦接合用スタッドボルト研究会</title>
 <link rel="stylesheet" href="style.css">
@@ -66,10 +66,16 @@
       <div class="container-narrow">
 
         <div class="dlform-intro reveal">
-          <p>下記資料のダウンロードをご希望の方は、フォームに必要事項をご入力のうえ送信してください。送信後に表示されるメッセージから資料をダウンロードいただけます。</p>
+          <p>下記資料のダウンロードをご希望の方は、フォームに必要事項をご入力のうえ送信してください。送信すると、このページの上部に資料を開くボタンが表示されます。</p>
           <div class="dlform-target">
             <svg width="24" height="24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             <span id="targetName">技術資料</span>
+          </div>
+          <!-- 送信後に表示（script.js の 4.） -->
+          <div class="dlform-ready" id="dlReady" hidden>
+            <p class="dlform-ready-title">お申し込みありがとうございました。</p>
+            <p>下のボタンから「<span id="dlReadyName">技術資料</span>」（PDF）を開けます。</p>
+            <a class="dl-btn dlform-ready-btn" id="dlPdfBtn" href="downloads.html" target="_blank" rel="noopener">資料を開く（PDF）</a>
           </div>
         </div>
 

@@ -90,10 +90,12 @@
     var DOCS = {
       catalog: {
         name: 'カタログ',
+        pdf: 'docs/pamphlet.pdf',
         form: 'https://docs.google.com/forms/d/e/1FAIpQLSd3x-mPwaFRWJ7bkYz-P_41s5ILUlvMW8s80McG2ee52lxXhg/viewform?embedded=true'
       },
       gijutsu: {
         name: '技術資料',
+        pdf: 'docs/manual.pdf',
         form: 'https://docs.google.com/forms/d/e/1FAIpQLSeaAwJjTINU3RhYjCA6dSEZ7EgUWWW2AX7CB5UudkKIMJ1sog/viewform?embedded=true'
       }
     };
@@ -117,17 +119,22 @@
     var dlLink = document.getElementById('dlFormLink');
     if (dlLink) { dlLink.setAttribute('href', doc.form.replace(/\?embedded=true$/, '')); }
 
-    // 送信後の画面（ダウンロード用リンク）が見えるようにする（2026年12月 追加）
-    // 送信すると埋め込みフォームの中身が短くなり、リンクは枠の一番上に出る。
-    // 枠の高さが長いままだと下の空白しか見えないため、2回目の読み込み（＝送信後）で
-    // 枠を短くして、枠の先頭までスクロールする。
+    // 送信後：ページの先頭に「資料を開く（PDF）」ボタンを出して、ページの一番上へ戻る（2026年12月 追加）
+    // 送信すると埋め込みフォームが読み込み直される（2回目の load）ので、それを送信の合図にする。
+    // フォームの送信後メッセージのリンクからも開けるが、枠の中で開くため確実ではない。
+    var dlReady = document.getElementById('dlReady');
+    var dlPdfBtn = document.getElementById('dlPdfBtn');
+    var dlReadyName = document.getElementById('dlReadyName');
+    if (dlPdfBtn) { dlPdfBtn.setAttribute('href', doc.pdf); }
+    if (dlReadyName) { dlReadyName.textContent = doc.name; }
     var dlLoads = 0;
     dlFrame.addEventListener('load', function () {
       dlLoads += 1;
-      if (dlLoads < 2) { return; }
+      if (dlLoads !== 2) { return; }
       dlFrame.style.minHeight = '0';
       dlFrame.style.height = '640px';
-      dlFrame.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (dlReady) { dlReady.hidden = false; }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
 

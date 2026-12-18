@@ -668,3 +668,10 @@ a { text-decoration: none; color: inherit; }
 .is-embed .reveal{ opacity:1; transform:none; transition:none; }
 .is-embed .block{ margin-bottom:2rem; }
 .is-embed .content-title{ font-size:1.25rem; margin-bottom:0.75rem; }
+
+/* 資料ダウンロード：送信後に出る「資料を開く」ボタン（2026年12月 追加） */
+.dlform-ready{ margin-top:1.5rem; padding:1.5rem; border:2px solid var(--blue-600); border-radius:0.5rem; background:#eff6ff; text-align:center; }
+.dlform-ready[hidden]{ display:none; }
+.dlform-ready p{ margin-bottom:0.75rem; }
+.dlform-ready .dlform-ready-title{ font-weight:700; font-size:1.125rem; color:var(--gray-900); }
+.dlform-ready-btn{ display:inline-flex; justify-content:center; }
