@@ -116,6 +116,19 @@
     // iPhoneのSafariなどで埋め込みが空白になる場合の予備リンク
     var dlLink = document.getElementById('dlFormLink');
     if (dlLink) { dlLink.setAttribute('href', doc.form.replace(/\?embedded=true$/, '')); }
+
+    // 送信後の画面（ダウンロード用リンク）が見えるようにする（2026年12月 追加）
+    // 送信すると埋め込みフォームの中身が短くなり、リンクは枠の一番上に出る。
+    // 枠の高さが長いままだと下の空白しか見えないため、2回目の読み込み（＝送信後）で
+    // 枠を短くして、枠の先頭までスクロールする。
+    var dlLoads = 0;
+    dlFrame.addEventListener('load', function () {
+      dlLoads += 1;
+      if (dlLoads < 2) { return; }
+      dlFrame.style.minHeight = '0';
+      dlFrame.style.height = '640px';
+      dlFrame.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   }
 
   /* ------------------------------------------------------------------
